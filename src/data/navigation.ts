@@ -47,10 +47,14 @@ export interface NavGroup {
 
 export const homeLink: NavLink = { name: 'StudentEB5', href: '/' };
 
+export const pathwayHub: NavLink = { name: 'Pathways', href: '/pathways' };
+export const resourceHub: NavLink = { name: 'EB-5 Resources', href: '/resources' };
+export const toolHub: NavLink = { name: 'Tools', href: '/eb5-investment-immigration-tools' };
+
 export const mainLinks: NavLink[] = [
   { name: 'Research', href: '/research' },
   { name: 'News', href: '/news' },
-  { name: 'Tools', href: '/eb5-investment-immigration-tools' },
+  { name: toolHub.name, href: toolHub.href },
   { name: 'FAQ', href: '/faq' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
@@ -58,7 +62,7 @@ export const mainLinks: NavLink[] = [
 
 // New landing pages go in src/lib/pathwayRoutes.ts and surface via /pathways/view-all, not this list.
 export const pathwayLinks: NavLink[] = [
-  { name: 'Find Your EB-5 Path', href: '/pathways', icon: 'Compass' },
+  { name: 'Find Your EB-5 Path', href: pathwayHub.href, icon: 'Compass' },
   { name: 'International Students', href: '/pathways/f1-to-eb5-self-sponsored-green-card', icon: 'GraduationCap' },
   { name: 'H-1B Professionals', href: '/pathways/h1b-to-green-card', icon: 'Briefcase' },
   { name: 'Parents & Families', href: '/pathways/parents-and-families', icon: 'Users' },
@@ -76,7 +80,7 @@ export const resourceCategories: NavGroup[] = [
   {
     label: 'For Professionals',
     links: [
-      { name: 'The H-1B to EB-5 Guide', href: '/resources' },
+      { name: 'The H-1B to EB-5 Guide', href: resourceHub.href },
       { name: 'H-1B Processing Timeline', href: '/pathways/h1b-to-green-card' },
       { name: 'EB-5 Processing Times', href: '/eb5-processing-times' },
     ],

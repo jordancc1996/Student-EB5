@@ -1,5 +1,5 @@
 import { Link } from '@/components/RouterLink';
-import { useState, useEffect, useRef, Fragment } from 'react';
+import { useState, useEffect, useRef, Fragment, type ReactNode } from 'react';
 import { Menu, ChevronDown } from 'lucide-react';
 import {
   DropdownMenu,
@@ -13,15 +13,79 @@ import {
   desktopBarBefore,
   homeLink,
   navIcons,
+  pathwayHub,
   pathwayLinks,
   resourceCategories,
+  resourceHub,
+  toolHub,
   toolLinks,
   type NavIconName,
+  type NavLink,
 } from '@/data/navigation';
 
 function MenuIcon({ name }: { name: NavIconName }) {
   const Icon = navIcons[name];
   return <Icon size={16} className="text-muted-foreground" />;
+}
+
+function HubMenu({
+  menuKey,
+  hub,
+  openLabel,
+  open,
+  linkClasses,
+  focusRing,
+  contentClassName,
+  onEnter,
+  onLeave,
+  onOpenChange,
+  children,
+}: {
+  menuKey: string;
+  hub: NavLink;
+  openLabel: string;
+  open: boolean;
+  linkClasses: string;
+  focusRing: string;
+  contentClassName: string;
+  onEnter: (key: string) => void;
+  onLeave: () => void;
+  onOpenChange: (open: boolean) => void;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={`relative ${linkClasses} gap-1.5`}
+      onMouseEnter={() => onEnter(menuKey)}
+      onMouseLeave={onLeave}
+    >
+      <DropdownMenu modal={false} open={open} onOpenChange={onOpenChange}>
+        <Link to={hub.href} className={`relative z-10 ${focusRing}`}>{hub.name}</Link>
+        <span className="inline-block w-3 h-3" aria-hidden="true" />
+        <DropdownMenuTrigger
+          aria-label={openLabel}
+          aria-expanded={open}
+          onPointerDown={(event) => {
+            if (event.pointerType !== 'touch') return;
+            event.preventDefault();
+            onOpenChange(true);
+          }}
+          className={`absolute inset-0 cursor-pointer border-none bg-transparent p-0 outline-none data-[state=open]:bg-transparent ${focusRing}`}
+        >
+          <ChevronDown size={12} className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 transition-transform duration-200 data-[state=open]:rotate-180" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="center"
+          sideOffset={12}
+          onMouseEnter={() => onEnter(menuKey)}
+          onMouseLeave={onLeave}
+          className={contentClassName}
+        >
+          {children}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
 }
 
 // transparent prop is no longer needed - nav automatically uses white text at top, dark when scrolled
@@ -63,6 +127,9 @@ const Header = ({ transparent = false }: HeaderProps) => {
   const linkClasses = useWhiteText
     ? `${baseLinkClasses} text-white hover:text-white/70 focus-visible:ring-white/60`
     : `${baseLinkClasses} text-foreground hover:text-foreground/60 focus-visible:ring-foreground/40`;
+  const focusRing = useWhiteText
+    ? 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:ring-white/60'
+    : 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:ring-foreground/40';
 
   // Logo styles - slightly larger, still elegant
   const logoClasses = useWhiteText
@@ -94,109 +161,79 @@ const Header = ({ transparent = false }: HeaderProps) => {
               </Fragment>
             ))}
 
-            {/* Pathways Dropdown */}
-            <div
-              onMouseEnter={() => handleDropdownEnter('pathways')}
-              onMouseLeave={handleDropdownLeave}
+            <HubMenu
+              menuKey="pathways"
+              hub={pathwayHub}
+              openLabel="Open Pathways menu"
+              open={openDropdown === 'pathways'}
+              linkClasses={linkClasses}
+              focusRing={focusRing}
+              contentClassName="bg-background border shadow-lg z-[100] min-w-[240px] p-2"
+              onEnter={handleDropdownEnter}
+              onLeave={handleDropdownLeave}
+              onOpenChange={(next) => setOpenDropdown(next ? 'pathways' : null)}
             >
-              <DropdownMenu modal={false} open={openDropdown === 'pathways'} onOpenChange={(o) => setOpenDropdown(o ? 'pathways' : null)}>
-                <DropdownMenuTrigger
-                  aria-label="Pathways menu"
-                  className={`${linkClasses} gap-1.5 cursor-pointer border-none outline-none data-[state=open]:bg-transparent`}
-                >
-                  Pathways
-                  <ChevronDown size={12} className="transition-transform duration-200 data-[state=open]:rotate-180" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="center"
-                  sideOffset={12}
-                  onMouseEnter={() => handleDropdownEnter('pathways')}
-                  onMouseLeave={handleDropdownLeave}
-                  className="bg-background border shadow-lg z-[100] min-w-[240px] p-2"
-                >
-                  {pathwayLinks.map((link) => (
-                    <DropdownMenuItem key={link.href} asChild className="py-2.5 px-3 cursor-pointer">
-                      <Link to={link.href} className="w-full cursor-pointer flex items-center gap-2.5">
-                        {link.icon ? <MenuIcon name={link.icon} /> : null}
-                        {link.name}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
+              {pathwayLinks.map((link) => (
+                <DropdownMenuItem key={link.name} asChild className="py-2.5 px-3 cursor-pointer">
+                  <Link to={link.href} className="w-full cursor-pointer flex items-center gap-2.5">
+                    {link.icon ? <MenuIcon name={link.icon} /> : null}
+                    {link.name}
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </HubMenu>
 
             <span className={dotClasses} aria-hidden="true">•</span>
 
-            {/* Resources Dropdown */}
-            <div
-              onMouseEnter={() => handleDropdownEnter('resources')}
-              onMouseLeave={handleDropdownLeave}
+            <HubMenu
+              menuKey="resources"
+              hub={resourceHub}
+              openLabel="Open EB-5 Resources menu"
+              open={openDropdown === 'resources'}
+              linkClasses={linkClasses}
+              focusRing={focusRing}
+              contentClassName="bg-background border shadow-lg z-[100] min-w-[260px] p-2"
+              onEnter={handleDropdownEnter}
+              onLeave={handleDropdownLeave}
+              onOpenChange={(next) => setOpenDropdown(next ? 'resources' : null)}
             >
-              <DropdownMenu modal={false} open={openDropdown === 'resources'} onOpenChange={(o) => setOpenDropdown(o ? 'resources' : null)}>
-                <DropdownMenuTrigger
-                  aria-label="EB-5 Resources menu"
-                  className={`${linkClasses} gap-1.5 cursor-pointer border-none outline-none data-[state=open]:bg-transparent`}
-                >
-                  EB-5 Resources
-                  <ChevronDown size={12} className="transition-transform duration-200 data-[state=open]:rotate-180" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="center"
-                  sideOffset={12}
-                  onMouseEnter={() => handleDropdownEnter('resources')}
-                  onMouseLeave={handleDropdownLeave}
-                  className="bg-background border shadow-lg z-[100] min-w-[260px] p-2"
-                >
-                  {resourceCategories.map((category) => (
-                    <div key={category.label} className="mb-1 last:mb-0">
-                      <div className="px-3 pt-2 pb-1 text-[13px] font-medium text-muted-foreground uppercase tracking-wider">
-                        {category.label}
-                      </div>
-                      {category.links.map((link) => (
-                        <DropdownMenuItem key={link.href} asChild className="py-2.5 px-3 cursor-pointer">
-                          <Link to={link.href} className="w-full cursor-pointer">{link.name}</Link>
-                        </DropdownMenuItem>
-                      ))}
-                    </div>
+              {resourceCategories.map((category) => (
+                <div key={category.label} className="mb-1 last:mb-0">
+                  <div className="px-3 pt-2 pb-1 text-[13px] font-medium text-muted-foreground uppercase tracking-wider">
+                    {category.label}
+                  </div>
+                  {category.links.map((link) => (
+                    <DropdownMenuItem key={link.name} asChild className="py-2.5 px-3 cursor-pointer">
+                      <Link to={link.href} className="w-full cursor-pointer">{link.name}</Link>
+                    </DropdownMenuItem>
                   ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
+                </div>
+              ))}
+            </HubMenu>
 
             <span className={dotClasses} aria-hidden="true">•</span>
 
-            {/* Tools Dropdown */}
-            <div
-              onMouseEnter={() => handleDropdownEnter('tools')}
-              onMouseLeave={handleDropdownLeave}
+            <HubMenu
+              menuKey="tools"
+              hub={toolHub}
+              openLabel="Open Tools menu"
+              open={openDropdown === 'tools'}
+              linkClasses={linkClasses}
+              focusRing={focusRing}
+              contentClassName="bg-background border shadow-lg z-[100] min-w-[240px] p-2 max-h-[70vh] overflow-y-auto"
+              onEnter={handleDropdownEnter}
+              onLeave={handleDropdownLeave}
+              onOpenChange={(next) => setOpenDropdown(next ? 'tools' : null)}
             >
-              <DropdownMenu modal={false} open={openDropdown === 'tools'} onOpenChange={(o) => setOpenDropdown(o ? 'tools' : null)}>
-                <DropdownMenuTrigger
-                  aria-label="Tools menu"
-                  className={`${linkClasses} gap-1.5 cursor-pointer border-none outline-none data-[state=open]:bg-transparent`}
-                >
-                  Tools
-                  <ChevronDown size={12} className="transition-transform duration-200 data-[state=open]:rotate-180" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="center"
-                  sideOffset={12}
-                  onMouseEnter={() => handleDropdownEnter('tools')}
-                  onMouseLeave={handleDropdownLeave}
-                  className="bg-background border shadow-lg z-[100] min-w-[240px] p-2 max-h-[70vh] overflow-y-auto"
-                >
-                  {toolLinks.map((link) => (
-                    <DropdownMenuItem key={link.href} asChild className="py-2.5 px-3 cursor-pointer">
-                      <Link to={link.href} className="w-full cursor-pointer flex items-center gap-2.5">
-                        {link.icon ? <MenuIcon name={link.icon} /> : null}
-                        {link.name}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
+              {toolLinks.map((link) => (
+                <DropdownMenuItem key={link.name} asChild className="py-2.5 px-3 cursor-pointer">
+                  <Link to={link.href} className="w-full cursor-pointer flex items-center gap-2.5">
+                    {link.icon ? <MenuIcon name={link.icon} /> : null}
+                    {link.name}
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </HubMenu>
 
             {desktopBarAfter.map((link) => (
               <Fragment key={link.href}>
