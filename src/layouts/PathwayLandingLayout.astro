@@ -45,6 +45,10 @@ interface Props {
   heroImage?: ImageMetadata;
   heroImageWebp?: ImageMetadata;
   heroImageAlt?: string;
+  /** Page-specific responsive hero. Omit on every other page so they keep OptimizedImage. */
+  heroWebpSrcSet?: string;
+  heroJpegSrcSet?: string;
+  heroFallbackSrc?: string;
 }
 
 const {
@@ -60,6 +64,9 @@ const {
   heroImage,
   heroImageWebp,
   heroImageAlt = '',
+  heroWebpSrcSet,
+  heroJpegSrcSet,
+  heroFallbackSrc,
 } = Astro.props;
 
 const documentTitle = seoTitle(title);
@@ -138,17 +145,36 @@ const relatedResearchCards = relatedResearch.map((item) => {
         {
           hasHeroPhoto && heroImage ? (
             <div class="absolute inset-0">
-              <OptimizedImage
-                src={heroImage}
-                webpSrc={heroImageWebp}
-                alt={heroImageAlt || h1}
-                className="w-full h-full object-cover"
-                width={heroImage.width}
-                height={heroImage.height}
-                loading="eager"
-                fetchPriority="high"
-                sizes="100vw"
-              />
+              {
+                heroWebpSrcSet ? (
+                  <picture>
+                    <source srcset={heroWebpSrcSet} type="image/webp" sizes="100vw" />
+                    {heroJpegSrcSet && <source srcset={heroJpegSrcSet} type="image/jpeg" sizes="100vw" />}
+                    <img
+                      src={heroFallbackSrc || heroImage.src}
+                      alt={heroImageAlt || h1}
+                      class="w-full h-full object-cover"
+                      width={heroImage.width}
+                      height={heroImage.height}
+                      loading="eager"
+                      decoding="async"
+                      fetchpriority="high"
+                    />
+                  </picture>
+                ) : (
+                  <OptimizedImage
+                    src={heroImage}
+                    webpSrc={heroImageWebp}
+                    alt={heroImageAlt || h1}
+                    className="w-full h-full object-cover"
+                    width={heroImage.width}
+                    height={heroImage.height}
+                    loading="eager"
+                    fetchPriority="high"
+                    sizes="100vw"
+                  />
+                )
+              }
               <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/60"></div>
             </div>
           ) : (
