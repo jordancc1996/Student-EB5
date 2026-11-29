@@ -1,4 +1,4 @@
-import { getImage, type ImageMetadata } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import h1bHero from '@/assets/h1b-pathway-hero.jpg';
 import h1bHeroWebp from '@/assets/h1b-pathway-hero.webp';
 import studentHero from '@/assets/student-pathway-hero.jpg';
@@ -174,39 +174,18 @@ function assignVisuals(links: RelatedPathwayLink[]): Visual[] {
   return chosen;
 }
 
-async function withWebp(item: Visual): Promise<Visual> {
-  if (item.imageWebp) return item;
-  const webp = await getImage({
-    src: item.image,
-    format: 'webp',
-    width: item.image.width,
-    quality: 75,
-  });
-  return {
-    ...item,
-    imageWebp: {
-      src: webp.src,
-      width: item.image.width,
-      height: item.image.height,
-      format: 'webp',
-    },
-  };
-}
-
-export async function getRelatedPathwayCards(pathname: string): Promise<RelatedPathwayCard[]> {
+export function getRelatedPathwayCards(pathname: string): RelatedPathwayCard[] {
   const links = getRelatedPathways(pathname);
   const visuals = assignVisuals(links);
-  const cards: RelatedPathwayCard[] = [];
-  for (let index = 0; index < links.length; index += 1) {
-    const ready = await withWebp(visuals[index]);
-    const slug = slugOf(links[index].url);
-    cards.push({
-      title: links[index].title,
-      url: links[index].url,
+  return links.map((link, index) => {
+    const ready = visuals[index];
+    const slug = slugOf(link.url);
+    return {
+      title: link.title,
+      url: link.url,
       image: ready.image,
       imageWebp: ready.imageWebp,
       imageAlt: ALT_BY_SLUG[slug] ?? 'EB-5 pathway page',
-    });
-  }
-  return cards;
+    };
+  });
 }

@@ -5,6 +5,7 @@ import SiteFooter from '@/components/SiteFooter.astro';
 import PreferredSourcesCTA from '@/components/PreferredSourcesCTA.astro';
 import Breadcrumb from '@/components/Breadcrumb';
 import OptimizedImage from '@/components/OptimizedImage.astro';
+import { HERO_SIZES, HERO_WIDTHS } from '@/lib/images/responsiveImage';
 import { getPathwayHero } from '@/lib/pathwayHeroes';
 import RelatedPathways from '@/components/RelatedPathways.astro';
 import { Toaster } from '@/components/ui/toaster';
@@ -181,7 +182,8 @@ const compareSectionPages = indexablePages.filter((page) => page.id.startsWith('
                 height={hero.image.height}
                 loading="eager"
                 fetchPriority="high"
-                sizes="100vw"
+                sizes={HERO_SIZES}
+                widths={HERO_WIDTHS}
               />
               <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/60"></div>
             </div>
