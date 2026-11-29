@@ -2,6 +2,7 @@
 import type { ImageMetadata } from 'astro';
 import OptimizedImage from '@/components/OptimizedImage.astro';
 import LucideIcon from '@/components/LucideIcon';
+import { CARD_WIDTHS, WIDE_CARD_WIDTHS } from '@/lib/images/responsiveImage';
 
 export interface RelatedResearchCardItem {
   title: string;
@@ -20,6 +21,8 @@ interface Props {
   date?: string;
   readTime?: string;
   sizes?: string;
+  widths?: readonly number[];
+  includeWebp?: boolean;
 }
 
 const {
@@ -32,11 +35,14 @@ const {
   date,
   readTime,
   sizes,
+  widths,
+  includeWebp = false,
 } = Astro.props;
 
 const hasImage = Boolean(image);
 const isArticle = variant === 'article';
-const articleSizes = sizes ?? '(max-width: 768px) 100vw, 33vw';
+const articleSizes = sizes ?? '(min-resolution: 1.5dppx) and (max-width: 768px) 100vw, (min-resolution: 1.5dppx) 33vw, 2400px';
+const cardWidths = widths ?? (isArticle ? WIDE_CARD_WIDTHS : CARD_WIDTHS);
 ---
 
 {
@@ -52,6 +58,7 @@ const articleSizes = sizes ?? '(max-width: 768px) 100vw, 33vw';
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                 loading="lazy"
                 sizes={articleSizes}
+                widths={cardWidths}
               />
             ) : (
               <div class="flex h-full w-full min-h-[10rem] items-center justify-center bg-hero-dark text-white/70" aria-hidden="true">
@@ -99,6 +106,8 @@ const articleSizes = sizes ?? '(max-width: 768px) 100vw, 33vw';
               sizes={sizes ?? '(max-width: 768px) 100vw, 50vw'}
               width={image.width}
               height={image.height}
+              widths={cardWidths}
+              includeWebp={includeWebp || Boolean(imageWebp)}
             />
           ) : (
             <div class="flex h-full w-full min-h-[10rem] items-center justify-center bg-hero-dark text-white/70" aria-hidden="true">

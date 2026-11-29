@@ -1,8 +1,11 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { pictureCandidates, type ResponsivePicture } from '@/lib/images/responsiveImage';
+
 interface Props {
-  src: string | { src: string };
+  src: string | ImageMetadata;
   alt: string;
-  webpSrc?: string | { src: string };
+  webpSrc?: string | ImageMetadata;
   className?: string;
   width?: number;
   height?: number;
@@ -10,6 +13,8 @@ interface Props {
   fetchPriority?: 'low' | 'high' | 'auto';
   title?: string;
   sizes?: string;
+  widths?: readonly number[];
+  includeWebp?: boolean;
 }
 
 function resolveAssetSrc(value: string | { src: string }): string {
@@ -27,11 +32,30 @@ const {
   fetchPriority = 'low',
   title,
   sizes = '100vw',
+  widths,
+  includeWebp = false,
 } = Astro.props;
+
+function isMetadata(value: string | ImageMetadata): value is ImageMetadata {
+  return typeof value !== 'string' && typeof value.width === 'number';
+}
+
+let responsive: ResponsivePicture | null = null;
+if (widths?.length && isMetadata(src)) {
+  responsive = await pictureCandidates({
+    image: src,
+    webp: webpSrc && isMetadata(webpSrc) && webpSrc.format === 'webp' ? webpSrc : undefined,
+    widths,
+    includeWebp: includeWebp || Boolean(webpSrc),
+  });
+}
 
 const resolvedSrc = resolveAssetSrc(src);
 const resolvedWebpSrc = webpSrc ? resolveAssetSrc(webpSrc).trim() : undefined;
-const hasWebpVariant = Boolean(resolvedWebpSrc);
+const hasWebpVariant = Boolean(responsive?.webpSrcSet || resolvedWebpSrc);
+const webpSrcSet = responsive?.webpSrcSet || resolvedWebpSrc;
+const fallbackSrcSet = responsive?.fallbackSrcSet || resolvedSrc;
+const imgSrc = responsive?.fallbackSrc || resolvedSrc;
 const mimeType = resolvedSrc.match(/\.png$/i)
   ? 'image/png'
   : resolvedSrc.match(/\.webp$/i)
@@ -42,12 +66,12 @@ const mimeType = resolvedSrc.match(/\.png$/i)
 <picture>
   {
     hasWebpVariant && (
-      <source srcset={resolvedWebpSrc} type="image/webp" sizes={sizes} />
+      <source srcset={webpSrcSet} type="image/webp" sizes={sizes} />
     )
   }
-  <source srcset={resolvedSrc} type={mimeType} sizes={sizes} />
+  <source srcset={fallbackSrcSet} type={mimeType} sizes={sizes} />
   <img
-    src={resolvedSrc}
+    src={imgSrc}
     alt={alt}
     class={className}
     width={width}

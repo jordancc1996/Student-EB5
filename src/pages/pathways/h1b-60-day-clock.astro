@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import OptimizedImage from '@/components/OptimizedImage.astro';
+import { BLOG_CARD_SIZES, CARD_WIDTHS, HERO_SIZES, HERO_WIDTHS } from '@/lib/images/responsiveImage';
 import H1B60DayClockStaticContent from '@/components/H1B60DayClockStaticContent';
 import H1B60DayClockInteractive from '@/components/H1B60DayClockInteractive';
 import { ConsultationCTA } from '@/components/ConsultationCTA';
@@ -119,7 +120,8 @@ const relevantBlogPosts = PATHWAY_BLOG_SLUGS.map((slug) => blogPostsBySlug.get(s
             height={h1bHeroImage.height}
             loading="eager"
             fetchPriority="high"
-            sizes="100vw"
+            sizes={HERO_SIZES}
+            widths={HERO_WIDTHS}
           />
           <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/60"></div>
         </div>
@@ -202,7 +204,8 @@ const relevantBlogPosts = PATHWAY_BLOG_SLUGS.map((slug) => blogPostsBySlug.get(s
                         alt={post.imageAlt}
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                         loading="lazy"
-                        sizes="(max-width: 768px) 100vw, 33vw"
+                        sizes={BLOG_CARD_SIZES}
+                        widths={CARD_WIDTHS}
                       />
                     </div>
                     <div class="p-4">
