@@ -1,6 +1,7 @@
 ---
 import RelatedResearchCard from '@/components/RelatedResearchCard.astro';
 import { getRelatedPathwayCards } from '@/lib/relatedPathwayCards';
+import { PATHWAY_CARD_SIZES } from '@/lib/images/responsiveImage';
 
 interface Props {
   pathname: string;
@@ -21,7 +22,8 @@ const related = await getRelatedPathwayCards(Astro.props.pathname);
               image={page.image}
               imageWebp={page.imageWebp}
               imageAlt={page.imageAlt}
-              sizes="(max-width: 768px) 100vw, 25vw"
+              includeWebp
+              sizes={PATHWAY_CARD_SIZES}
             />
           ))}
         </div>

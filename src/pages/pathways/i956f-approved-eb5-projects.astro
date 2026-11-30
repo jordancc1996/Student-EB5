@@ -1,5 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
 import PathwayLandingLayout from '../../layouts/PathwayLandingLayout.astro';
 import PathwayDiagram from '@/components/PathwayDiagram.astro';
 import { getPathwayCategoryHero } from '@/lib/pathwayHeroes';
@@ -22,29 +21,6 @@ const relatedResearch = [
 ];
 const hero = getPathwayCategoryHero('project-due-diligence');
 
-function srcsetOf(result: Awaited<ReturnType<typeof getImage>>): string {
-  return (
-    result.srcSet.attribute ||
-    result.srcSet.values.map((item) => `${item.url} ${item.descriptor ?? ''}`.trim()).join(', ')
-  );
-}
-
-const heroWebpSmall = hero.webp
-  ? await getImage({ src: hero.webp, widths: [1280], format: 'webp', quality: 80 })
-  : null;
-const heroWebpSrcSet = hero.webp
-  ? `${srcsetOf(heroWebpSmall!)}, ${hero.webp.src} 1920w`
-  : undefined;
-const heroJpeg = await getImage({
-  src: hero.image!,
-  widths: [828, 1280, 1920],
-  format: 'jpg',
-  quality: 82,
-});
-const heroJpegSrcSet = srcsetOf(heroJpeg);
-const heroFallbackSrc =
-  heroJpeg.srcSet.values.find((item) => item.descriptor === '1280w')?.url || heroJpeg.src;
-
 ---
 
 <PathwayLandingLayout
@@ -55,9 +31,6 @@ const heroFallbackSrc =
   subhead={subhead}
   heroImage={hero.image}
   heroImageWebp={hero.webp}
-  heroWebpSrcSet={heroWebpSrcSet}
-  heroJpegSrcSet={heroJpegSrcSet}
-  heroFallbackSrc={heroFallbackSrc}
   heroImageAlt="Blue architectural drawing of floor plans and elevations for a building on the Damrak in Amsterdam."
   relatedResearch={relatedResearch}
   secondaryCtaText="Talk to Someone About EB-5 Project Approvals"

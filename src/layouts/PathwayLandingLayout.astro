@@ -9,6 +9,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import LegalDisclaimer from '@/components/LegalDisclaimer.astro';
 import LastUpdated from '@/components/LastUpdated.astro';
 import OptimizedImage from '@/components/OptimizedImage.astro';
+import { HERO_SIZES, HERO_WIDTHS, WIDE_CARD_WIDTHS, pictureCandidates, researchCardSizes, type ResponsivePicture } from '@/lib/images/responsiveImage';
 import RelatedResearchCard from '@/components/RelatedResearchCard.astro';
 import RelatedPathways from '@/components/RelatedPathways.astro';
 import { ConsultationCTA } from '@/components/ConsultationCTA';
@@ -45,10 +46,6 @@ interface Props {
   heroImage?: ImageMetadata;
   heroImageWebp?: ImageMetadata;
   heroImageAlt?: string;
-  /** Page-specific responsive hero. Omit on every other page so they keep OptimizedImage. */
-  heroWebpSrcSet?: string;
-  heroJpegSrcSet?: string;
-  heroFallbackSrc?: string;
 }
 
 const {
@@ -64,9 +61,6 @@ const {
   heroImage,
   heroImageWebp,
   heroImageAlt = '',
-  heroWebpSrcSet,
-  heroJpegSrcSet,
-  heroFallbackSrc,
 } = Astro.props;
 
 const documentTitle = seoTitle(title);
@@ -100,6 +94,22 @@ const pageSchema = shareImageUrl
       },
     }).replace(/</g, '\\u003c')
   : '';
+
+const scopedHero = pagePath === '/pathways/i956f-approved-eb5-projects';
+const heroPicture: ResponsivePicture | null =
+  scopedHero && heroImage
+    ? await pictureCandidates({
+        image: heroImage,
+        webp: heroImageWebp,
+        widths: HERO_WIDTHS,
+        includeWebp: Boolean(heroImageWebp),
+      })
+    : null;
+const heroFallbackType = heroImage?.src.match(/\.png$/i)
+  ? 'image/png'
+  : heroImage?.src.match(/\.webp$/i)
+    ? 'image/webp'
+    : 'image/jpeg';
 
 const blogPosts =
   relatedResearch.length > 0 ? await getCollection('blog') : [];
@@ -146,12 +156,14 @@ const relatedResearchCards = relatedResearch.map((item) => {
           hasHeroPhoto && heroImage ? (
             <div class="absolute inset-0">
               {
-                heroWebpSrcSet ? (
+                heroPicture ? (
                   <picture>
-                    <source srcset={heroWebpSrcSet} type="image/webp" sizes="100vw" />
-                    {heroJpegSrcSet && <source srcset={heroJpegSrcSet} type="image/jpeg" sizes="100vw" />}
+                    {heroPicture.webpSrcSet && (
+                      <source srcset={heroPicture.webpSrcSet} type="image/webp" sizes={HERO_SIZES} />
+                    )}
+                    <source srcset={heroPicture.fallbackSrcSet} type={heroFallbackType} sizes={HERO_SIZES} />
                     <img
-                      src={heroFallbackSrc || heroImage.src}
+                      src={heroPicture.fallbackSrc}
                       alt={heroImageAlt || h1}
                       class="w-full h-full object-cover"
                       width={heroImage.width}
@@ -171,7 +183,8 @@ const relatedResearchCards = relatedResearch.map((item) => {
                     height={heroImage.height}
                     loading="eager"
                     fetchPriority="high"
-                    sizes="100vw"
+                    sizes={HERO_SIZES}
+                    widths={HERO_WIDTHS}
                   />
                 )
               }
@@ -221,6 +234,8 @@ const relatedResearchCards = relatedResearch.map((item) => {
                     item={card.item}
                     image={card.image}
                     imageAlt={card.imageAlt}
+                    sizes={researchCardSizes(relatedResearchCards.length)}
+                    widths={WIDE_CARD_WIDTHS}
                   />
                 ))}
               </div>
