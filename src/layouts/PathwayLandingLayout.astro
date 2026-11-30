@@ -101,7 +101,7 @@ const heroPicture: ResponsivePicture | null =
     ? await pictureCandidates({
         image: heroImage,
         webp: heroImageWebp,
-        widths: [1280, 1920],
+        widths: HERO_WIDTHS,
         includeWebp: Boolean(heroImageWebp),
       })
     : null;
@@ -159,9 +159,9 @@ const relatedResearchCards = relatedResearch.map((item) => {
                 heroPicture ? (
                   <picture>
                     {heroPicture.webpSrcSet && (
-                      <source srcset={heroPicture.webpSrcSet} type="image/webp" sizes="100vw" />
+                      <source srcset={heroPicture.webpSrcSet} type="image/webp" sizes={HERO_SIZES} />
                     )}
-                    <source srcset={heroPicture.fallbackSrcSet} type={heroFallbackType} sizes="100vw" />
+                    <source srcset={heroPicture.fallbackSrcSet} type={heroFallbackType} sizes={HERO_SIZES} />
                     <img
                       src={heroPicture.fallbackSrc}
                       alt={heroImageAlt || h1}

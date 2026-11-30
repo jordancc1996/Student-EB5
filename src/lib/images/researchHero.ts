@@ -1,6 +1,6 @@
 import { getImage, type ImageMetadata } from 'astro:assets';
 
-export const RESEARCH_HERO_SIZES = '100vw';
+export const RESEARCH_HERO_SIZES = 'calc(100vw * 1.25)';
 
 export interface ResearchHero {
   src: string;
@@ -23,15 +23,15 @@ export async function getResearchHero(
   sizes = RESEARCH_HERO_SIZES,
   extraWidths: number[] = [],
 ): Promise<ResearchHero> {
-  const widths = [828, 1280, image.width, ...extraWidths]
-    .filter((width, index, all) => width > 0 && width <= image.width && all.indexOf(width) === index)
+  const widths = [828, 1280, 1600, 1920, image.width, ...extraWidths]
+    .filter((width, index, all) => width > 0 && width <= image.width && width <= 1920 && all.indexOf(width) === index)
     .sort((a, b) => a - b);
   const result = await getImage({
     src: image,
     widths,
     sizes,
     format: 'webp',
-    quality: 80,
+    quality: 85,
   });
   const srcset = srcsetAttribute(result);
   const byWidth = new Map(

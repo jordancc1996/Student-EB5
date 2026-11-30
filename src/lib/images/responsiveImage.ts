@@ -1,32 +1,33 @@
 import { getImage, type ImageMetadata } from 'astro:assets';
 
-export const HERO_WIDTHS = [640, 828, 1280, 1920] as const;
-export const CARD_WIDTHS = [320, 480, 640, 828] as const;
-export const WIDE_CARD_WIDTHS = [320, 480, 640, 828, 1280, 1920] as const;
+export const HERO_WIDTHS = [828, 1280, 1600, 1920] as const;
+/** 1440 covers a phone at 3x: the card slot is wider than 1080. */
+export const CARD_WIDTHS = [480, 640, 828, 1080, 1440] as const;
+export const WIDE_CARD_WIDTHS = [480, 640, 828, 1080, 1440, 1920] as const;
 
 /**
- * 1x screens pick the original file (pixel match). Screens at 1.5x and above
- * pick a candidate for the real CSS width. Lighthouse mobile is 1.75x.
+ * `sizes` is 1.25× the measured CSS width, so the browser's slot is the
+ * region's device-pixel width × 1.25. A min-resolution fallback to the
+ * original selected a candidate below that slot.
  */
-export const HERO_SIZES = '(min-resolution: 1.5dppx) 100vw, 2400px';
+export const HERO_SIZES = 'calc(100vw * 1.25)';
 
 /** Related pathway cards: 1 column under 768, 2 columns until 1024, then 4. */
 export const PATHWAY_CARD_SIZES =
-  '(min-resolution: 1.5dppx) and (max-width: 767px) calc(100vw - 3rem), (min-resolution: 1.5dppx) and (max-width: 1023px) calc((min(100vw, 72rem) - 4.5rem) / 2), (min-resolution: 1.5dppx) calc((min(100vw, 72rem) - 7.5rem) / 4), 2400px';
+  '(max-width: 767px) calc((100vw - 3rem) * 1.25), (max-width: 1023px) calc(((min(100vw, 72rem) - 4.5rem) / 2) * 1.25), calc(((min(100vw, 72rem) - 7.5rem) / 4) * 1.25)';
 
 /** Three-column blog cards inside the same max-w-6xl container. */
 export const BLOG_CARD_SIZES =
-  '(min-resolution: 1.5dppx) and (max-width: 767px) calc(100vw - 3rem), (min-resolution: 1.5dppx) calc((min(100vw, 72rem) - 6rem) / 3), 2400px';
+  '(max-width: 767px) calc((100vw - 3rem) * 1.25), calc(((min(100vw, 72rem) - 6rem) / 3) * 1.25)';
 
-const WEBP_QUALITY = 80;
-const JPEG_QUALITY = 82;
+const WEBP_QUALITY = 85;
+const JPEG_QUALITY = 85;
 
 export function researchCardSizes(count: number): string {
-  const hi = '(min-resolution: 1.5dppx) and ';
-  const mobile = `${hi}(max-width: 767px) calc(100vw - 3rem)`;
-  if (count <= 1) return `${mobile}, ${hi}(min-width: 768px) calc(min(100vw, 72rem) - 3rem), 2400px`;
-  if (count === 2) return `${mobile}, ${hi}(min-width: 768px) calc((min(100vw, 72rem) - 4.5rem) / 2), 2400px`;
-  return `${mobile}, ${hi}(min-width: 1152px) 352px, ${hi}(min-width: 768px) calc((min(100vw, 72rem) - 4.5rem) / 2), 2400px`;
+  const mobile = '(max-width: 767px) calc((100vw - 3rem) * 1.25)';
+  if (count <= 1) return `${mobile}, calc((min(100vw, 72rem) - 3rem) * 1.25)`;
+  if (count === 2) return `${mobile}, calc(((min(100vw, 72rem) - 4.5rem) / 2) * 1.25)`;
+  return `${mobile}, (min-width: 1152px) calc(352px * 1.25), (min-width: 768px) calc(((min(100vw, 72rem) - 4.5rem) / 2) * 1.25), calc(((min(100vw, 72rem) - 4.5rem) / 2) * 1.25)`;
 }
 
 interface BuiltSource {
@@ -44,29 +45,9 @@ function uniqueSorted(widths: number[]): number[] {
   return [...new Set(widths.filter((width) => width > 0))].sort((a, b) => a - b);
 }
 
-/** Widths to encode. Never returns a width greater than the source or 1920. */
+/** Widths to encode from the full source. Never upscales and never re-encodes the source width. */
 function encodeWidths(sourceWidth: number, requested: readonly number[]): number[] {
-  const limit = Math.min(sourceWidth, 1920);
-  const widths = requested.filter((width) => width > 0 && width <= limit && width < sourceWidth);
-  if (limit > 0 && !widths.includes(limit) && requested.some((width) => width >= sourceWidth)) {
-    widths.push(limit);
-  }
-  return uniqueSorted(widths);
-}
-
-function webpPlan(
-  sourceWidth: number,
-  requested: readonly number[],
-  canUseOriginalFile: boolean,
-): { generate: number[]; useOriginal: boolean } {
-  const generate = requested.filter((width) => width > 0 && width < sourceWidth && width <= 1920);
-  const useOriginal = canUseOriginalFile && sourceWidth <= 1920 && requested.some((width) => width >= sourceWidth);
-  if (!useOriginal) {
-    const limit = Math.min(sourceWidth, 1920);
-    const needsLimit = requested.some((width) => width >= sourceWidth || width >= limit);
-    if (limit > 0 && !generate.includes(limit) && needsLimit) generate.push(limit);
-  }
-  return { generate: uniqueSorted(generate), useOriginal };
+  return uniqueSorted(requested.filter((width) => width > 0 && width < sourceWidth && width <= 1920));
 }
 
 function srcsetFrom(result: Awaited<ReturnType<typeof getImage>>): BuiltSource {
@@ -114,23 +95,28 @@ export async function pictureCandidates(options: {
 }): Promise<ResponsivePicture> {
   const { image, widths } = options;
   const webp = options.webp;
-  const fallback = await encode(image, encodeWidths(image.width, widths), fallbackFormat(image));
+
+  // Main already sends this file whole. A smaller or recompressed candidate
+  // would fail the "serve the whole source" check.
+  if (image.width > 0 && image.width <= 1920) {
+    const sameWidthWebp = webp && webp.width === image.width ? `${webp.src} ${webp.width}w` : undefined;
+    return {
+      webpSrcSet: sameWidthWebp,
+      fallbackSrcSet: `${image.src} ${image.width}w`,
+      fallbackSrc: image.src,
+    };
+  }
+
+  const generate = encodeWidths(image.width, widths);
+  const fallback = await encode(image, generate, fallbackFormat(image));
   if (!fallback?.srcset) {
     throw new Error(`No resized candidate for ${image.src}`);
   }
 
   let webpSrcSet: string | undefined;
   if (webp || options.includeWebp) {
-    const source = webp ?? image;
-    const plan = webpPlan(source.width, widths, Boolean(webp));
-    const generated = await encode(source, plan.generate, 'webp');
-    const parts = generated?.srcset ? [generated.srcset] : [];
-    if (webp && webp.width <= 1920) parts.push(`${webp.src} ${webp.width}w`);
-    if (!webp && options.includeWebp && image.width > 0) {
-      const full = await getImage({ src: image, format: 'webp', width: image.width, quality: 75 });
-      parts.push(`${full.src} ${image.width}w`);
-    }
-    webpSrcSet = parts.filter(Boolean).join(', ') || undefined;
+    const generated = await encode(image, generate, 'webp');
+    webpSrcSet = generated?.srcset;
   }
 
   return {
