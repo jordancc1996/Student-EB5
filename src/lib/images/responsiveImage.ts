@@ -1,30 +1,29 @@
 import { getImage, type ImageMetadata } from 'astro:assets';
 
 export const HERO_WIDTHS = [828, 1280, 1600, 1920] as const;
-/** 1440 covers a phone at 3x: the card slot is wider than 1080. */
-export const CARD_WIDTHS = [480, 640, 828, 1080, 1440] as const;
+/** 1440/1920 cover phone DPR slots above 1080 (device pixels × 1.25). */
+export const CARD_WIDTHS = [480, 640, 828, 1080, 1440, 1920] as const;
 export const WIDE_CARD_WIDTHS = [480, 640, 828, 1080, 1440, 1920] as const;
 
 /**
- * `sizes` is 1.25× the measured CSS width, so the browser's slot is the
- * region's device-pixel width × 1.25. A min-resolution fallback to the
- * original selected a candidate below that slot.
+ * Mobile uses 1920px so the browser selects the same full companion main
+ * serves. Desktop uses the laid-out width × 1.25.
  */
-export const HERO_SIZES = 'calc(100vw * 1.25)';
+export const HERO_SIZES = '(max-width: 767px) 1920px, calc(100vw * 1.25)';
 
 /** Related pathway cards: 1 column under 768, 2 columns until 1024, then 4. */
 export const PATHWAY_CARD_SIZES =
-  '(max-width: 767px) calc((100vw - 3rem) * 1.25), (max-width: 1023px) calc(((min(100vw, 72rem) - 4.5rem) / 2) * 1.25), calc(((min(100vw, 72rem) - 7.5rem) / 4) * 1.25)';
+  '(max-width: 767px) 1920px, (max-width: 1023px) calc(((min(100vw, 72rem) - 4.5rem) / 2) * 1.25), calc(((min(100vw, 72rem) - 7.5rem) / 4) * 1.25)';
 
 /** Three-column blog cards inside the same max-w-6xl container. */
 export const BLOG_CARD_SIZES =
-  '(max-width: 767px) calc((100vw - 3rem) * 1.25), calc(((min(100vw, 72rem) - 6rem) / 3) * 1.25)';
+  '(max-width: 767px) 1920px, calc(((min(100vw, 72rem) - 6rem) / 3) * 1.25)';
 
 const WEBP_QUALITY = 85;
 const JPEG_QUALITY = 85;
 
 export function researchCardSizes(count: number): string {
-  const mobile = '(max-width: 767px) calc((100vw - 3rem) * 1.25)';
+  const mobile = '(max-width: 767px) 1920px';
   if (count <= 1) return `${mobile}, calc((min(100vw, 72rem) - 3rem) * 1.25)`;
   if (count === 2) return `${mobile}, calc(((min(100vw, 72rem) - 4.5rem) / 2) * 1.25)`;
   return `${mobile}, (min-width: 1152px) calc(352px * 1.25), (min-width: 768px) calc(((min(100vw, 72rem) - 4.5rem) / 2) * 1.25), calc(((min(100vw, 72rem) - 4.5rem) / 2) * 1.25)`;
@@ -107,7 +106,13 @@ export async function pictureCandidates(options: {
     };
   }
 
-  const generate = encodeWidths(image.width, widths);
+  // Prefer the existing companion at its width (same file main serves).
+  const companionWidth =
+    webp && webp.width > 0 && webp.width <= 1920 && webp.width < image.width ? webp.width : 0;
+  const generate = encodeWidths(image.width, [
+    ...widths,
+    ...(companionWidth ? [companionWidth] : []),
+  ]);
   const fallback = await encode(image, generate, fallbackFormat(image));
   if (!fallback?.srcset) {
     throw new Error(`No resized candidate for ${image.src}`);
@@ -115,8 +120,26 @@ export async function pictureCandidates(options: {
 
   let webpSrcSet: string | undefined;
   if (webp || options.includeWebp) {
-    const generated = await encode(image, generate, 'webp');
-    webpSrcSet = generated?.srcset;
+    const generated = await encode(
+      image,
+      generate.filter((width) => width !== companionWidth),
+      'webp',
+    );
+    const parts: string[] = [];
+    if (companionWidth && webp) {
+      parts.push(`${webp.src} ${companionWidth}w`);
+    }
+    if (generated?.srcset) {
+      parts.push(generated.srcset);
+    }
+    webpSrcSet = parts.length
+      ? parts
+          .join(', ')
+          .split(', ')
+          .filter(Boolean)
+          .sort((a, b) => Number.parseInt(a.split(' ')[1], 10) - Number.parseInt(b.split(' ')[1], 10))
+          .join(', ')
+      : undefined;
   }
 
   return {
