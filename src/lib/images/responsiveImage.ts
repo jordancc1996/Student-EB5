@@ -107,12 +107,14 @@ export async function pictureCandidates(options: {
   }
 
   // Prefer the existing companion at its width (same file main serves).
+  // Never encode wider than the companion: a 1920 portrait encode of a 1080
+  // companion source is larger and slower than what main already ships.
   const companionWidth =
     webp && webp.width > 0 && webp.width <= 1920 && webp.width < image.width ? webp.width : 0;
-  const generate = encodeWidths(image.width, [
-    ...widths,
-    ...(companionWidth ? [companionWidth] : []),
-  ]);
+  const requested = companionWidth
+    ? widths.filter((width) => width <= companionWidth).concat(companionWidth)
+    : [...widths];
+  const generate = encodeWidths(image.width, requested);
   const fallback = await encode(image, generate, fallbackFormat(image));
   if (!fallback?.srcset) {
     throw new Error(`No resized candidate for ${image.src}`);
