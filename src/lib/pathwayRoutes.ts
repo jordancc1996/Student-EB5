@@ -156,7 +156,7 @@ export const landingPages: LandingPage[] = [
       '/research/eb5-lifeline-h1b-workers',
     ],
     hasDedicatedContent: true,
-    lastReviewed: LAST_REVIEWED,
+    lastReviewed: '2026-12-08',
     publishDate: PUBLISH_DATE_ALREADY_LIVE,
   },
   {
@@ -183,7 +183,7 @@ export const landingPages: LandingPage[] = [
       '/research/f1-students/f1-to-eb5-green-card',
     ],
     hasDedicatedContent: true,
-    lastReviewed: LAST_REVIEWED,
+    lastReviewed: '2026-12-08',
     publishDate: PUBLISH_DATE_ALREADY_LIVE,
   },
   {
@@ -230,7 +230,7 @@ export const landingPages: LandingPage[] = [
       '/eb5-green-card-international-students-playbook',
     ],
     hasDedicatedContent: true,
-    lastReviewed: '2026-11-23',
+    lastReviewed: '2026-12-08',
     publishDate: PUBLISH_DATE_ALREADY_LIVE,
   },
   {
@@ -274,7 +274,7 @@ export const landingPages: LandingPage[] = [
       '/research/complete-2027-eb5-guide',
     ],
     hasDedicatedContent: true,
-    lastReviewed: '2026-11-23',
+    lastReviewed: '2026-12-08',
     publishDate: PUBLISH_DATE_ALREADY_LIVE,
   },
   {
@@ -388,7 +388,7 @@ export const landingPages: LandingPage[] = [
       '/research/best-immigration-backup-plan-indian-tech-workers-2026',
     ],
     hasDedicatedContent: true,
-    lastReviewed: '2026-11-23',
+    lastReviewed: '2026-12-08',
     publishDate: PUBLISH_DATE_DEFAULT,
   },
   {
@@ -414,7 +414,7 @@ export const landingPages: LandingPage[] = [
       '/research/f1-students/eb5-indian-chinese-students-f1-stem-opt',
     ],
     hasDedicatedContent: true,
-    lastReviewed: '2026-11-23',
+    lastReviewed: '2026-12-08',
     publishDate: PUBLISH_DATE_DEFAULT,
   },
   {
@@ -442,7 +442,7 @@ export const landingPages: LandingPage[] = [
       '/pathways/h1b-to-green-card',
     ],
     hasDedicatedContent: true,
-    lastReviewed: '2026-11-23',
+    lastReviewed: '2026-12-08',
     publishDate: PUBLISH_DATE_DEFAULT,
   },
   {
