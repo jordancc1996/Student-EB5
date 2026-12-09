@@ -23,7 +23,26 @@ export async function getResearchHero(
   image: ImageMetadata,
   sizes = RESEARCH_HERO_SIZES,
   extraWidths: number[] = [],
+  webpAtSourceWidth = false,
 ): Promise<ResearchHero> {
+  // This JPEG is 1920px and about 558 KB. Mobile was downloading the whole file.
+  // Quality 93 keeps the cover-crop SSIM within 0.02 of that JPEG and under the pre-PR-15 byte budget.
+  if (webpAtSourceWidth && image.width > 0 && image.width <= 1920) {
+    const result = await getImage({
+      src: image,
+      width: image.width,
+      format: 'webp',
+      quality: 93,
+    });
+    return {
+      src: result.src,
+      srcset: `${result.src} ${image.width}w`,
+      sizes,
+      width: image.width,
+      height: image.height,
+    };
+  }
+
   // Main already sends this file whole. Do not re-encode smaller candidates.
   if (image.width > 0 && image.width <= 1920) {
     return {

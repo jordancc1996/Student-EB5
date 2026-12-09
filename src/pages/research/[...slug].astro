@@ -7,7 +7,7 @@ import Layout from '../../layouts/Layout.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 import LegalDisclaimer from '@/components/LegalDisclaimer.astro';
-import { getResearchHero } from '@/lib/images/researchHero';
+import { getResearchHero, RESEARCH_HERO_SIZES } from '@/lib/images/researchHero';
 import { ConsultationCTA } from '@/components/ConsultationCTA';
 import { Toaster } from '@/components/ui/toaster';
 import ShareButtons from '@/components/ShareButtons';
@@ -103,7 +103,14 @@ if (!entry.body) {
 }
 
 const hasHero = !!post.heroImage;
-const hero = post.heroImage ? await getResearchHero(post.heroImage) : null;
+const hero = post.heroImage
+  ? await getResearchHero(
+      post.heroImage,
+      RESEARCH_HERO_SIZES,
+      [],
+      slug === 'h1b-60-day-grace-period-layoff-guide',
+    )
+  : null;
 const inlineHero = !post.heroImage && post.image ? await getResearchHero(post.image, '(max-width: 768px) 100vw, 740px') : null;
 const pageCanonical = `${SITE_CONFIG.url}/research/${slug}`;
 const metaTitle = seoTitle(post.metaTitle);
