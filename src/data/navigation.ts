@@ -93,19 +93,29 @@ export const resourceCategories: NavGroup[] = [
   },
 ];
 
-export const toolLinks: NavLink[] = [
-  { name: 'H-1B Lottery Calculator', href: '/tools/h1b-lottery-odds-calculator', icon: 'Dice5' },
-  { name: 'Tuition Savings Calculator', href: '/tools/tuition-calculator', icon: 'GraduationCap' },
-  { name: 'Grandfathering Countdown', href: '/tools/grandfathering-countdown', icon: 'Clock' },
-  { name: 'OPT Calculator', href: '/tools/opt-calculator', icon: 'Calendar' },
-  { name: 'H-1B Grace Period Calculator', href: '/research/h1b-60-day-grace-period-layoff-guide', icon: 'Clock' },
-  { name: 'EB-5 Feasibility Tool', href: '/tools/2026-eb5-investment-feasibility-calculator', icon: 'DollarSign' },
-  { name: 'Source of Funds Calculator', href: '/tools/source-of-funds-calculator', icon: 'Wallet' },
-  { name: 'Concurrent Filing Checker', href: '/tools/eb5-concurrent-filing-eligibility', icon: 'FileCheck' },
-  { name: 'CSPA Age Calculator', href: '/tools/eb5-cspa-calculator', icon: 'Baby' },
-  { name: 'Source of Funds Checklist', href: '/tools/eb5-source-of-funds-checklist', icon: 'ListChecks' },
-  { name: 'Regional Center Scorecard', href: '/tools/eb5-regional-center-scorecard', icon: 'ShieldCheck' },
-];
+export const toolCatalog = [
+  { name: 'H-1B Lottery Calculator', footerName: 'H-1B Lottery Calculator', href: '/tools/h1b-lottery-odds-calculator', icon: 'Dice5', footerRank: 1 },
+  { name: 'Tuition Savings Calculator', footerName: 'Tuition Savings Calculator', href: '/tools/tuition-calculator', icon: 'GraduationCap', footerRank: 3 },
+  { name: 'Grandfathering Countdown', footerName: 'Grandfathering Countdown', href: '/tools/grandfathering-countdown', icon: 'Clock', footerRank: 4 },
+  { name: 'OPT Calculator', footerName: 'OPT Calculator', href: '/tools/opt-calculator', icon: 'Calendar', footerRank: 5 },
+  { name: 'H-1B Grace Period Calculator', footerName: 'H-1B grace period calculator', href: '/research/h1b-60-day-grace-period-layoff-guide', icon: 'Clock', footerRank: 2 },
+  { name: 'EB-5 Feasibility Tool', footerName: 'EB-5 Feasibility Tool', href: '/tools/2026-eb5-investment-feasibility-calculator', icon: 'DollarSign', footerRank: 6 },
+  { name: 'Source of Funds Calculator', footerName: 'Source of Funds Calculator', href: '/tools/source-of-funds-calculator', icon: 'Wallet', footerRank: 7 },
+  { name: 'Concurrent Filing Checker', footerName: 'Concurrent Filing Checker', href: '/tools/eb5-concurrent-filing-eligibility', icon: 'FileCheck', footerRank: 8 },
+  { name: 'CSPA Age Calculator', footerName: 'CSPA Age Calculator', href: '/tools/eb5-cspa-calculator', icon: 'Baby', footerRank: 9 },
+  { name: 'Source of Funds Checklist', footerName: 'Source of Funds Checklist', href: '/tools/eb5-source-of-funds-checklist', icon: 'ListChecks', footerRank: 10 },
+  { name: 'Regional Center Scorecard', footerName: 'Regional Center Scorecard', href: '/tools/eb5-regional-center-scorecard', icon: 'ShieldCheck', footerRank: 11 },
+] as const satisfies readonly { name: string; footerName: string; href: string; icon: NavIconName; footerRank: number }[];
+
+export const toolLinks: NavLink[] = toolCatalog.map((tool) => ({
+  name: tool.name,
+  href: tool.href,
+  icon: tool.icon,
+}));
+
+export const footerToolLinks: NavLink[] = [...toolCatalog]
+  .sort((a, b) => a.footerRank - b.footerRank)
+  .map((tool) => ({ name: tool.footerName, href: tool.href }));
 
 export const desktopBarBefore = mainLinks.filter((link) => link.name === 'Research' || link.name === 'News');
 export const desktopBarAfter = mainLinks.filter((link) => link.name === 'About' || link.name === 'Contact');
