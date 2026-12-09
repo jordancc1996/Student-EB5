@@ -1,6 +1,6 @@
 # StudentEB5 — SEO status
 
-Last updated: 2026-12-08. Main: 213f480 (December 2026 Visa Bulletin update is on staging, not merged yet).
+Last updated: 2026-12-08. Main: 5e4bea9 (PR #16). Grace-period hero WebP is on staging, not merged yet.
 
 ## Site facts
 - Preferred host: https://studenteb5.com · Stack: Astro static site on Vercel · Staging: https://student-eb-5-git-staging-jordancchaplin-gmailcoms-projects.vercel.app
@@ -22,10 +22,11 @@ Last updated: 2026-12-08. Main: 213f480 (December 2026 Visa Bulletin update is o
 ## Change log
 | Date | Change | Result | PR / SHA |
 |---|---|---|---|
-| 2026-12-08 | December 2026 Visa Bulletin month and EB-5 final action dates | staged, checks passed, merge pending | staging commit pending |
+| 2026-12-08 | December 2026 Visa Bulletin month and EB-5 final action dates | merged | PR #16 / 5e4bea9 |
+| 2026-12-08 | Grace-period research hero served as quality-93 WebP at 1920px | on staging, speed check next | staging commit pending |
 
 ## Open items (in order)
-1. Job B: grace-period research hero still downloads more image bytes on mobile than a57ce8c (2.84 MB vs 2.58 MB).
+1. Job B: confirm the grace-period hero speed check, then merge.
 2. Job C: footer Tools list is still hardcoded in SiteFooter.astro.
 3. Mobile menu shows Tools twice. H-1B to EB-5 Guide label points at /resources.
 
