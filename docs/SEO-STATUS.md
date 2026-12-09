@@ -1,6 +1,6 @@
 # StudentEB5 — SEO status
 
-Last updated: 2026-12-08. Main: e606dbf (PR #17). Footer tools share the navigation catalog on staging, not merged yet.
+Last updated: 2026-12-09. Main: 00b4e16 (PR #18).
 
 ## Site facts
 - Preferred host: https://studenteb5.com · Stack: Astro static site on Vercel · Staging: https://student-eb-5-git-staging-jordancchaplin-gmailcoms-projects.vercel.app
@@ -24,11 +24,10 @@ Last updated: 2026-12-08. Main: e606dbf (PR #17). Footer tools share the navigat
 |---|---|---|---|
 | 2026-12-08 | December 2026 Visa Bulletin month and EB-5 final action dates | merged | PR #16 / 5e4bea9 |
 | 2026-12-08 | Grace-period research hero served as quality-93 WebP at 1920px | merged | PR #17 / e606dbf |
-| 2026-12-08 | Footer Tools list reads the shared navigation catalog | on staging, header script hash changes | staging commit pending |
+| 2026-12-08 | Footer Tools list reads the shared navigation catalog | merged. Header script is 702 bytes larger. Homepage LCP gap about 0 ms | PR #18 / 00b4e16 |
 
 ## Open items (in order)
-1. Job C: confirm the shared footer tools list, then merge. The header script hash changes because the catalog is in the module the header already imports.
-2. Mobile menu shows Tools twice. The H-1B to EB-5 Guide label points at /resources.
+1. Mobile menu shows Tools twice. The H-1B to EB-5 Guide label points at /resources.
 
 ## Known exceptions
 - Grandfathering countdown HTML includes a live clock. Ignore those digits and the matching astro-island uid in HTML diffs.
