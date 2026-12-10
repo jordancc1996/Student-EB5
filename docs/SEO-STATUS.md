@@ -1,6 +1,6 @@
 # StudentEB5 — SEO status
 
-Last updated: 2026-12-09. Main: 020bf2f (PR #19).
+Last updated: 2026-12-09. Main: aa88be1 (PR #20).
 
 ## Site facts
 - Preferred host: https://studenteb5.com · Stack: Astro static site on Vercel · Staging: https://student-eb-5-git-staging-jordancchaplin-gmailcoms-projects.vercel.app
@@ -26,7 +26,7 @@ Last updated: 2026-12-09. Main: 020bf2f (PR #19).
 | 2026-12-08 | Grace-period research hero served as quality-93 WebP at 1920px | merged | PR #17 / e606dbf |
 | 2026-12-08 | Footer Tools list reads the shared navigation catalog | merged. Header script is 702 bytes larger. Homepage LCP gap about 0 ms | PR #18 / 00b4e16 |
 | 2026-12-09 | Record the merged bulletin, hero, and footer changes | merged | PR #19 / 020bf2f |
-| 2026-12-09 | Drop the extra mobile Tools item. Point The H-1B to EB-5 Guide at the switch article | checks passed | this change |
+| 2026-12-09 | Drop the extra mobile Tools item. Point The H-1B to EB-5 Guide at the switch article | merged. Closed header pixel difference 0. test:balance exit 0 | PR #20 / aa88be1 |
 
 ## Open items (in order)
 1. none
