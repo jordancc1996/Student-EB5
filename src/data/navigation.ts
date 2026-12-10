@@ -54,7 +54,6 @@ export const toolHub: NavLink = { name: 'Tools', href: '/eb5-investment-immigrat
 export const mainLinks: NavLink[] = [
   { name: 'Research', href: '/research' },
   { name: 'News', href: '/news' },
-  { name: toolHub.name, href: toolHub.href },
   { name: 'FAQ', href: '/faq' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
@@ -80,7 +79,7 @@ export const resourceCategories: NavGroup[] = [
   {
     label: 'For Professionals',
     links: [
-      { name: 'The H-1B to EB-5 Guide', href: resourceHub.href },
+      { name: 'The H-1B to EB-5 Guide', href: '/research/5-reasons-switch-h1b-to-eb5' },
       { name: 'H-1B Processing Timeline', href: '/pathways/h1b-to-green-card' },
       { name: 'EB-5 Processing Times', href: '/eb5-processing-times' },
     ],

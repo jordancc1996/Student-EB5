@@ -1,6 +1,6 @@
 # StudentEB5 — SEO status
 
-Last updated: 2026-12-09. Main: 00b4e16 (PR #18).
+Last updated: 2026-12-09. Main: 020bf2f (PR #19).
 
 ## Site facts
 - Preferred host: https://studenteb5.com · Stack: Astro static site on Vercel · Staging: https://student-eb-5-git-staging-jordancchaplin-gmailcoms-projects.vercel.app
@@ -25,9 +25,11 @@ Last updated: 2026-12-09. Main: 00b4e16 (PR #18).
 | 2026-12-08 | December 2026 Visa Bulletin month and EB-5 final action dates | merged | PR #16 / 5e4bea9 |
 | 2026-12-08 | Grace-period research hero served as quality-93 WebP at 1920px | merged | PR #17 / e606dbf |
 | 2026-12-08 | Footer Tools list reads the shared navigation catalog | merged. Header script is 702 bytes larger. Homepage LCP gap about 0 ms | PR #18 / 00b4e16 |
+| 2026-12-09 | Record the merged bulletin, hero, and footer changes | merged | PR #19 / 020bf2f |
+| 2026-12-09 | Drop the extra mobile Tools item. Point The H-1B to EB-5 Guide at the switch article | checks passed | this change |
 
 ## Open items (in order)
-1. Mobile menu shows Tools twice. The H-1B to EB-5 Guide label points at /resources.
+1. none
 
 ## Known exceptions
 - Grandfathering countdown HTML includes a live clock. Ignore those digits and the matching astro-island uid in HTML diffs.
