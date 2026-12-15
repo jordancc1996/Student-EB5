@@ -37,8 +37,8 @@ const i829 = processingTimeByForm('I-829');
 const i485 = processingTimeByForm('I-485');
 const asOfMonth = formatProcessingMonth(PROCESSING_TIMES_AS_OF);
 
-const title = seoTitle('EB-5 Processing Time: I-526E, I-829 and More');
-const description = `EB-5 processing time for ${asOfMonth}: USCIS completed 80% of I-526E cases in ${formatProcessingMonths(i526e.months)} and I-829 cases in ${formatProcessingMonths(i829.months)}.`;
+const title = seoTitle('I-526E Processing Time');
+const description = `I-526E processing time is ${formatProcessingMonths(i526e.months)} for 80% of cases at the ${i526e.office}, as of ${asOfMonth}. I-829 processing time is ${formatProcessingMonths(i829.months)}.`;
 const pageCanonical = `${SITE_CONFIG.url}/eb5-processing-times`;
 const lastUpdatedIso = getPageLastUpdated('/eb5-processing-times');
 const setAsideSentence = EB5_SET_ASIDES_CURRENT
@@ -102,7 +102,7 @@ const structuredData = [
   generateFAQSchema(faqs),
   generateBreadcrumbSchema([
     { name: 'Home', url: SITE_CONFIG.url },
-    { name: 'EB-5 Processing Time', url: pageCanonical },
+    { name: 'I-526E Processing Time', url: pageCanonical },
   ]),
 ];
 ---
@@ -140,11 +140,11 @@ const structuredData = [
             USCIS case processing times
           </p>
           <h1 class="editorial-h1 text-white mb-6">
-            EB-5 processing time
+            I-526E processing time
           </h1>
           <LastUpdated date={lastUpdatedIso} variant="onDark" class="mb-6" />
           <p class="text-white/85 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed editorial-prose">
-            EB-5 processing time for an I-526E regional center petition is {formatProcessingMonths(i526e.months)} at the {i526e.office}. USCIS completed 80% of those cases in that time. Form I-829 is {formatProcessingMonths(i829.months)} at the same office, and employment-based I-485 for EB-5 is {formatProcessingMonths(i485.months)} at {i485.office}.
+            I-526E processing time is {formatProcessingMonths(i526e.months)} at the {i526e.office}. USCIS completed 80% of those cases in that time. Form I-829 is {formatProcessingMonths(i829.months)} at the same office, and employment-based I-485 for EB-5 is {formatProcessingMonths(i485.months)} at {i485.office}.
           </p>
         </div>
       </section>
@@ -207,6 +207,16 @@ const structuredData = [
           <h2 class="editorial-h2 text-foreground mb-4 mt-0">How USCIS measures this</h2>
           <p class="text-muted-foreground leading-relaxed mb-4">
             USCIS states: "{PROCESSING_TIME_DEFINITION}" Each case can take longer. The published time is a reference point, not a completion date for a single petition.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-16 md:py-20">
+        <div class="container mx-auto px-5 max-w-3xl editorial-prose">
+          <h2 class="editorial-h2 text-foreground mb-4 mt-0">I-829 processing time</h2>
+          <p class="text-muted-foreground leading-relaxed mb-4">
+            I-829 processing time is {formatProcessingMonths(i829.months)} at the {i829.office}. USCIS completed 80% of Form I-829 cases in that time. The figure is from{' '}
+            <a href={i829.sourceUrl} target="_blank" rel="noopener noreferrer">Check Case Processing Times</a>, as of {asOfMonth}. {i829.note}
           </p>
         </div>
       </section>

@@ -34,7 +34,8 @@ Site domain: https://www.studenteb5.com/
 | choosing-rural-eb5-regional-center-guide | rural EB-5 regional center selection |
 | comparisons/is-eb5-worth-it-indian-chinese-students | **Is EB-5 worth it for Indian and Chinese international students** (H-1B vs EB-5 lifetime cost / ROI / financial angle); former slug `comparisons/h1b-vs-eb5-lifetime-cost-indian-chinese-students` redirects |
 | complete-2027-eb5-guide | EB-5 program complete guide |
-| eb5-processing-times | EB-5 processing time |
+| eb5-processing-times | **I-526E processing time** (USCIS 80% figure); I-829 processing time as H2; URL `/eb5-processing-times` unchanged |
+| faq/eb5-process-timeline | **EB-5 process steps** (sequence from I-526E/I-526 through I-829); not processing times |
 | eb5-2026-official-white-paper | EB-5 2026 white paper / attorney insights |
 | eb5-attorney-hiring-questions | **EB-5 attorney hiring questions** (experience, written fee scope, immigration advice versus project advice; not I-526E filing cost, not mandamus counsel) |
 | eb5-capital-stack | EB-5 capital stack |
@@ -129,7 +130,8 @@ Site domain: https://www.studenteb5.com/
 | 2026-11-10 | `eb5-job-creation-report` | EB-5 job creation report | OUTCOME B (report-reading guide; score about 46 vs rural due-diligence Q2 and Q5; links to that checklist; not capital stack, not pre-investment overview, not I-956F project review) |
 | 2026-11-11 | `eb5-attorney-hiring-questions` | EB-5 attorney hiring questions | OUTCOME B (hiring interview; score about 45 vs the short Attorney Selection section in `investment/i526e-filing-cost`; links to that cost page and to the mandamus hiring section; not a second mandamus URL) |
 | 2026-11-11 | `eb5-regional-center-vs-direct` | EB-5 regional center vs direct | OUTCOME B (comparison of the two routes; score about 42 vs the short direct/regional center notes in `complete-2027-eb5-guide` and the Reform and Integrity Act analysis; the FAQ at `/faq/direct-vs-regional-center-eb5` stays the short answer and links here) |
-| 2026-11-25 | `eb5-processing-times` | EB-5 processing time | OUTCOME B (USCIS 80% figures for I-526E, I-526, I-829, and EB-5 I-485; score about 45 vs `/faq/eb5-process-timeline`, which keeps the process-steps answer and links here; the FAQ title does not target "processing time", so it stays "EB-5 Process Timeline") |
+| 2026-11-25 | `eb5-processing-times` | EB-5 processing time | OUTCOME B (USCIS 80% figures for I-526E, I-526, I-829, and EB-5 I-485; score about 45 vs `/faq/eb5-process-timeline`) |
+| 2026-12-14 | `eb5-processing-times` | I-526E processing time | OUTCOME B retarget (five-location keyword is I-526E processing time; I-829 processing time is an H2; URL unchanged). `/faq/eb5-process-timeline` owns EB-5 process steps and links here with the anchor "current USCIS processing times". The FAQ does not quote unofficial durations. |
 
 ### H-1B alternative cluster — keyword boundaries
 
@@ -336,15 +338,24 @@ Existing overlap stays short: `complete-2027-eb5-guide` still defines the two ro
 
 | Role | Keyword |
 |------|---------|
-| Primary | EB-5 processing time |
-| Secondary | I-526E processing time; I-829 processing time; I-485 EB-5 processing time |
-| Forbidden (do not re-own) | EB-5 process steps (`eb5-process-timeline`); EB-5 investment process (`eb5-investment-process`); complete EB-5 program guide (`complete-2027-eb5-guide`) |
+| Primary | I-526E processing time |
+| Secondary | EB-5 processing time; I-829 processing time; I-485 EB-5 processing time |
+| Forbidden (do not re-own) | EB-5 process steps (`faq/eb5-process-timeline`); EB-5 investment process (`eb5-investment-process`); complete EB-5 program guide (`complete-2027-eb5-guide`) |
 
 ### H2 inventory — `eb5-processing-times`
 
 - How USCIS measures this
+- I-829 processing time
 - Total EB-5 timeline
 - What can change your timeline
 - Frequently Asked Questions
 
-The FAQ at `/faq/eb5-process-timeline` still answers how the process is structured. It links to this page for the current USCIS figures. Its title stays "EB-5 Process Timeline: How Long Does It Take?" because that title does not target "processing time".
+### Keyword ownership — `faq/eb5-process-timeline`
+
+| Role | Keyword |
+|------|---------|
+| Primary | EB-5 process steps |
+| Secondary | EB-5 process sequence; I-526E to I-829 |
+| Forbidden (do not re-own) | I-526E processing time; EB-5 processing time; I-829 processing time (`eb5-processing-times`) |
+
+The FAQ at `/faq/eb5-process-timeline` answers the filing sequence. It does not quote unofficial durations. Any duration figure lives on `/eb5-processing-times` and is rendered from `src/data/processingTimes.ts`. The FAQ links there with the anchor "current USCIS processing times". Slug `eb5-process-timeline` is unchanged.
