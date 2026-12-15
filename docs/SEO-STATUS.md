@@ -1,6 +1,6 @@
 # StudentEB5 — SEO status
 
-Last updated: 2026-12-09. Main: aa88be1 (PR #20).
+Last updated: 2026-12-14. Main: 04a2194.
 
 ## Site facts
 - Preferred host: https://studenteb5.com · Stack: Astro static site on Vercel · Staging: https://student-eb-5-git-staging-jordancchaplin-gmailcoms-projects.vercel.app
@@ -29,7 +29,11 @@ Last updated: 2026-12-09. Main: aa88be1 (PR #20).
 | 2026-12-09 | Drop the extra mobile Tools item. Point The H-1B to EB-5 Guide at the switch article | merged. Closed header pixel difference 0. test:balance exit 0 | PR #20 / aa88be1 |
 
 ## Open items (in order)
-1. none
+1. `content/processing-times-faq-split`: FAQ process-steps retarget + I-526E processing-time keyword split. Staged, waiting for owner merge.
+2. Remaining experiment: 1b grace-period proposed-rule H2, 1c OPT calculator slash + title, 1d F-1 pillar.
+3. Rank Tracker: add the eight achievable terms after owner reviews the volume/KD list; drop junk (`h us`, `process card`, `green card green`).
+4. Pathway consolidation deferred to 2027-01-19.
+5. Leave `ways-to-fund-eb5-investment-2026` on "eb5 loan" until the 2026-12-28 check-in.
 
 ## Known exceptions
 - Grandfathering countdown HTML includes a live clock. Ignore those digits and the matching astro-island uid in HTML diffs.
